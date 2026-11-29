@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>Void Hub — catálogo de mods</title>
+<meta name="description" content="Void Hub: catálogo de mods para Roblox e Minecraft.">
+<meta property="og:title" content="Void Hub — catálogo de mods">
+<meta property="og:description" content="Mods para Roblox e Minecraft. Encontre, explore e descubra novos conteúdos.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="images/voidhub-icon.svg">
+<link rel="apple-touch-icon" href="images/voidhub-icon.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--black:#000;--bg:#050505;--panel:#0c0c0c;--panel-elevated:#141414;--line:#242424;--line-bright:#525252;--muted:#787878;--silver:#b8b8b8;--white:#fff;--ease-expo:cubic-bezier(0.16,1,0.3,1);--ease-spring:cubic-bezier(0.34,1.56,0.64,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'IBM Plex Sans',sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
+body.boot-locked{overflow:hidden}
+::selection{background:var(--white);color:var(--black)}
+
+/* BOOT */
+#boot-screen{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;background:#030303;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+#boot-screen.shutter-exit{animation:crtShutterExit .68s var(--ease-expo) forwards;pointer-events:none}
+#boot-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.42;pointer-events:none}
+.boot-vignette{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(3,3,3,.28) 15%,rgba(0,0,0,.94) 92%);pointer-events:none}
+.boot-shell{position:relative;z-index:2;width:min(760px,100%);background:rgba(8,8,8,.94);border:1px solid #3a3a3a;box-shadow:0 0 0 1px #111,0 30px 90px #000,0 0 50px rgba(255,255,255,.06);padding:24px;font-family:'JetBrains Mono',monospace}
+.boot-shell::before,.boot-shell::after{content:"";position:absolute;width:16px;height:16px;border-color:var(--white);border-style:solid;pointer-events:none}
+.boot-shell::before{top:-2px;left:-2px;border-width:2px 0 0 2px}
+.boot-shell::after{bottom:-2px;right:-2px;border-width:0 2px 2px 0}
+.boot-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid #262626;font-size:11px;color:var(--silver)}
+.boot-header-left{display:inline-flex;align-items:center;gap:8px}
+.boot-led{width:8px;height:8px;background:var(--white);box-shadow:0 0 10px var(--white);animation:blink .9s steps(1) infinite}
+.boot-skip-top{background:transparent;border:1px solid #383838;color:var(--silver);font:600 10px 'JetBrains Mono',monospace;padding:4px 9px;cursor:pointer;letter-spacing:.06em;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.boot-skip-top:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+.ascii-wrap{position:relative;margin:0 0 14px;overflow:hidden;padding:6px 0}
+.ascii-logo{margin:0;font:800 clamp(7px,1.55vw,11.5px)/1.12 'JetBrains Mono',monospace;color:var(--white);letter-spacing:.02em;user-select:none;white-space:pre;position:relative;animation:asciiSliceGlitch 3.2s infinite}
+.boot-telemetry-strip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10.5px;color:var(--muted);border-top:1px dashed #262626;border-bottom:1px dashed #262626;padding:7px 0;margin-bottom:14px}
+.boot-telemetry-strip strong{color:var(--white);font-weight:700}
+.boot-columns{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:16px}
+.boot-log-feed{background:#040404;border:1px solid #222;padding:12px;height:154px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-size:11px;line-height:1.4}
+.boot-line{opacity:0;transform:translateX(-8px);animation:lineReveal .18s var(--ease-expo) forwards;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--silver)}
+.boot-line .tag-ok{background:var(--white);color:var(--black);font-weight:800;padding:0 4px;margin-right:6px}
+.boot-line .tag-sys{border:1px solid var(--white);color:var(--white);font-weight:700;padding:0 4px;margin-right:6px}
+.boot-hex-panel{background:#040404;border:1px solid #222;padding:12px;height:154px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#8c8c8c;overflow:hidden}
+.boot-hex-head{display:flex;justify-content:space-between;color:var(--white);font-weight:700;padding-bottom:6px;border-bottom:1px solid #1f1f1f}
+.boot-hex-body{line-height:1.55;word-break:break-all;font-variant-numeric:tabular-nums}
+.boot-progress-block{margin-bottom:18px}
+.boot-progress-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:7px}
+.boot-progress-label{color:var(--silver)}
+.boot-progress-pct{color:var(--white);font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.boot-bar{width:100%;height:12px;background:#040404;border:1px solid #484848;padding:2px}
+.boot-bar-fill{height:100%;width:0%;background:repeating-linear-gradient(-45deg,#fff 0,#fff 6px,#bfbfbf 6px,#bfbfbf 12px);box-shadow:0 0 16px rgba(255,255,255,.45);transition:width .08s linear}
+.boot-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.boot-shortcut{font-size:10.5px;color:var(--muted)}
+.boot-shortcut kbd{background:#141414;border:1px solid #3a3a3a;color:var(--white);padding:1px 5px;font-family:inherit}
+.boot-enter-btn{background:var(--white);color:var(--black);border:1px solid var(--white);padding:11px 18px;font:800 12px 'JetBrains Mono',monospace;letter-spacing:.05em;cursor:pointer;box-shadow:0 0 24px rgba(255,255,255,.25);transition:background .2s ease,color .2s ease,transform .15s ease,box-shadow .2s ease}
+.boot-enter-btn:hover{background:var(--black);color:var(--white);box-shadow:0 0 28px rgba(255,255,255,.45)}
+.boot-enter-btn:active{transform:scale(.96)}
+
+/* BACKGROUND / CRT */
+#bg-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.58}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px);mix-blend-mode:soft-light}
+.crt-refresh-bar{position:fixed;left:0;right:0;height:110px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.035),transparent);pointer-events:none;z-index:79;animation:crtScanSweep 7.5s linear infinite}
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:2px;background:var(--white);transform-origin:0 50%;transform:scaleX(0);z-index:120;box-shadow:0 0 10px rgba(255,255,255,.8);transition:transform .08s linear}
+
+/* HEADER */
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(6,6,6,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:30;transition:border-color .3s ease,box-shadow .3s ease}
+header.scrolled{border-bottom-color:#444;box-shadow:0 12px 36px rgba(0,0,0,.92)}
+.nav{max-width:1200px;margin:auto;min-height:72px;padding:14px 24px;display:flex;align-items:center;gap:22px}
+.brand{font:800 20px 'JetBrains Mono',monospace;letter-spacing:-.05em;color:var(--white);text-decoration:none;display:inline-flex;align-items:center;transition:text-shadow .25s ease}
+.brand:hover{text-shadow:2px 0 rgba(255,255,255,.45),-2px 0 rgba(160,160,160,.45)}
+.brand::after{content:"_";margin-left:2px;animation:blink .9s steps(1) infinite}
+nav{position:relative;display:flex;gap:4px;border:1px solid #2b2b2b;background:#0a0a0a;padding:4px}
+.nav-pill{position:absolute;top:4px;left:4px;height:calc(100% - 8px);background:var(--white);transition:transform .34s var(--ease-expo),width .34s var(--ease-expo);pointer-events:none;z-index:0}
+nav button{position:relative;z-index:1;background:none;border:0;color:var(--silver);font:600 12.5px 'JetBrains Mono',monospace;cursor:pointer;padding:7px 14px;transition:color .25s ease,transform .15s ease}
+nav button:hover{color:var(--white)}
+nav button:active{transform:scale(.95)}
+nav button.active{color:var(--black);font-weight:800}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search-box{position:relative;width:min(270px,32vw)}
+.search-box::after{content:"/";position:absolute;right:10px;top:50%;transform:translateY(-50%);font:600 10px 'JetBrains Mono',monospace;color:var(--muted);border:1px solid #303030;padding:1px 6px;pointer-events:none;transition:opacity .2s ease}
+.search-box:focus-within::after{opacity:0}
+.search{width:100%;background:#0d0d0d;border:1px solid #303030;color:var(--white);padding:11px 14px;font:13px 'JetBrains Mono',monospace;outline:none;transition:border-color .25s ease,background-color .25s ease,box-shadow .25s ease}
+.search::placeholder{color:#666}
+.search:focus,select:focus{border-color:var(--white);background:#141414;box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+.reboot-btn{background:transparent;border:1px solid #383838;color:var(--silver);font:600 11px 'JetBrains Mono',monospace;padding:11px 12px;cursor:pointer;white-space:nowrap;letter-spacing:.04em;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
+.reboot-btn:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+.reboot-btn:active{transform:scale(.95)}
+
+/* HERO */
+main{position:relative;z-index:2;max-width:1200px;margin:auto;padding:64px 24px 90px}
+.eyebrow,.mono{font:12px 'JetBrains Mono',monospace;color:var(--silver);letter-spacing:.04em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #2a2a2a;background:#0b0b0b;padding:7px 12px;cursor:default}
+.eyebrow-cursor{display:inline-block;width:7px;height:13px;background:var(--white);animation:blink .85s steps(1) infinite}
+h1{font:700 clamp(34px,6vw,58px) 'JetBrains Mono',monospace;letter-spacing:-.07em;margin:18px 0 14px;color:var(--white)}
+.hero-title{display:inline-block;cursor:default}
+.hero-title:hover{text-shadow:2px 0 rgba(255,255,255,.45),-2px 0 rgba(120,120,120,.65)}
+.sub{color:#a3a3a3;font-size:16px;margin:0;max-width:600px;line-height:1.6}
+.stats{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.stat{font:600 11px 'JetBrains Mono',monospace;border:1px solid #333;background:#0b0b0b;padding:9px 13px;color:var(--white);letter-spacing:.05em;font-variant-numeric:tabular-nums;transition:border-color .25s ease,transform .25s var(--ease-spring),background-color .25s ease,color .25s ease}
+.stat:hover{transform:translateY(-2px);border-color:var(--white);background:var(--white);color:var(--black)}
+
+/* FILTERS */
+.filters{margin:48px 0 22px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;padding:18px;background:rgba(10,10,10,.85);border:1px solid #262626;position:relative}
+.filters::before{content:"[ FILTER_MATRIX ]";position:absolute;top:-9px;left:14px;background:var(--bg);padding:0 8px;font:700 10px 'JetBrains Mono',monospace;color:var(--white);letter-spacing:.08em}
+.field label{display:block;font:600 11px 'JetBrains Mono',monospace;color:var(--muted);margin-bottom:9px;cursor:default;transition:color .2s ease}
+.field:focus-within label{color:var(--white)}
+select{height:46px;width:100%;background:#0d0d0d;color:var(--white);border:1px solid #363636;padding:0 12px;font:13px 'JetBrains Mono',monospace;border-radius:0;cursor:pointer;transition:border-color .25s ease,background-color .25s ease}
+select:hover{border-color:#888}
+.reset{height:46px;background:#0d0d0d;color:var(--silver);border:1px solid #383838;padding:0 16px;font:600 11px 'JetBrains Mono',monospace;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .15s ease}
+.reset .reset-icon{display:inline-block;transition:transform .45s var(--ease-spring)}
+.reset:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+.reset:hover .reset-icon{transform:rotate(-180deg)}
+.reset:active{transform:scale(.95)}
+.reset.pulse{animation:filterPulse .45s var(--ease-spring)}
+.result{font:600 11.5px 'JetBrains Mono',monospace;color:var(--silver);margin:18px 0;font-variant-numeric:tabular-nums}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;perspective:1100px}
+.card{position:relative;border:1px solid #242424;background:var(--panel);min-width:0;cursor:pointer;overflow:hidden;transform-style:preserve-3d;will-change:transform,opacity;opacity:0;animation:appear .48s var(--ease-expo) var(--delay,0ms) forwards;transition:border-color .3s ease,box-shadow .35s ease,background-color .3s ease}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(255,255,255,.11),transparent 65%);opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:4}
+.bracket{position:absolute;width:12px;height:12px;border-color:#555;border-style:solid;pointer-events:none;z-index:6;transition:border-color .25s ease,transform .25s var(--ease-expo)}
+.bracket.tl{top:6px;left:6px;border-width:2px 0 0 2px}
+.bracket.tr{top:6px;right:6px;border-width:2px 2px 0 0}
+.bracket.bl{bottom:6px;left:6px;border-width:0 0 2px 2px}
+.bracket.br{bottom:6px;right:6px;border-width:0 2px 2px 0}
+.card:hover .bracket{border-color:var(--white)}
+.card:hover .bracket.tl{transform:translate(-3px,-3px)}
+.card:hover .bracket.tr{transform:translate(3px,-3px)}
+.card:hover .bracket.bl{transform:translate(-3px,3px)}
+.card:hover .bracket.br{transform:translate(3px,3px)}
+.card:hover{border-color:var(--white);background:var(--panel-elevated);box-shadow:0 18px 42px #000,0 0 0 1px rgba(255,255,255,.22)}
+.card:hover::before{opacity:1}
+.card:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+.cover{height:180px;background:#141414;overflow:hidden;position:relative;border-bottom:1px solid #222}
+.cover::before{content:"";position:absolute;left:0;right:0;top:-12%;height:2px;background:var(--white);box-shadow:0 0 12px #fff,0 0 24px #fff;z-index:4;opacity:0;pointer-events:none}
+.card:hover .cover::before{opacity:1;animation:laserSweep 1.35s linear infinite}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.08) 1px,transparent 0),linear-gradient(to top,rgba(12,12,12,.85) 0%,transparent 45%);background-size:4px 4px,100% 100%;pointer-events:none;z-index:2;opacity:.75;transition:opacity .3s ease}
+.card:hover .cover::after{opacity:.35}
+.cover img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.84);transform:scale(1.01);transition:transform .6s var(--ease-expo),filter .35s ease}
+.card:hover .cover img{filter:grayscale(1) contrast(1.35) brightness(1.08);transform:scale(1.07)}
+.body{padding:17px;position:relative;z-index:2}
+.tag{font:600 10px 'JetBrains Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;transition:color .25s ease}
+.card:hover .tag{color:var(--silver)}
+.title{font-size:18px;font-weight:600;margin:10px 0 7px;color:#f4f4f4;transition:color .25s ease}
+.card:hover .title{color:var(--white)}
+.desc{font-size:13px;color:#999;line-height:1.5;min-height:40px}
+.downloads-row{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid #1e1e1e}
+.downloads{font:600 11px 'JetBrains Mono',monospace;color:var(--silver);display:inline-flex;align-items:center;gap:5px;transition:color .25s ease}
+.downloads .arrow{display:inline-block;transition:transform .3s var(--ease-spring)}
+.card:hover .downloads{color:var(--white)}
+.card:hover .downloads .arrow{transform:translateY(2px)}
+.card-inspect{font:700 10px 'JetBrains Mono',monospace;color:var(--white);opacity:0;transform:translateX(-6px);transition:opacity .25s ease,transform .25s var(--ease-expo)}
+.card:hover .card-inspect{opacity:1;transform:translateX(0)}
+.empty{padding:48px 15px;border:1px dashed #3a3a3a;background:#0a0a0a;color:var(--silver);text-align:center;font:13px 'JetBrains Mono',monospace;grid-column:1/-1;animation:appear .35s var(--ease-expo) forwards}
+
+/* FOOTER */
+footer{position:relative;z-index:2;border-top:1px solid #222;padding:22px 24px;color:var(--muted);font:11px 'JetBrains Mono',monospace;display:flex;justify-content:space-between;align-items:center;gap:15px;max-width:1200px;margin:auto}
+.footer-links{display:flex;align-items:center;gap:16px}
+footer a,.footer-reboot{color:var(--silver);text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;position:relative;transition:color .2s ease}
+footer a::after,.footer-reboot::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:var(--white);transform:scaleX(0);transform-origin:right;transition:transform .28s var(--ease-expo)}
+footer a:hover,.footer-reboot:hover{color:var(--white)}
+footer a:hover::after,.footer-reboot:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* MODAL */
+dialog{background:#0c0c0c;color:var(--white);border:1px solid #4d4d4d;padding:0;width:min(560px,calc(100% - 28px));max-height:90vh;overflow:auto;box-shadow:0 28px 80px #000,0 0 0 1px #1a1a1a;opacity:0;transform:scale(.94) translateY(14px);transition:opacity .26s var(--ease-expo),transform .3s var(--ease-expo)}
+dialog[open]{opacity:1;transform:scale(1) translateY(0)}
+dialog.closing{opacity:0;transform:scale(.95) translateY(10px)}
+dialog::backdrop{background:rgba(0,0,0,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background .28s ease,backdrop-filter .28s ease}
+dialog[open]::backdrop{background:rgba(0,0,0,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.closing::backdrop{background:rgba(0,0,0,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}
+.modal-topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#060606;border-bottom:1px solid #262626;font:700 10.5px 'JetBrains Mono',monospace;color:var(--silver)}
+.modal-img-wrap{position:relative;overflow:hidden;background:#141414;border-bottom:1px solid #262626}
+.modal-img{width:100%;height:220px;object-fit:cover;filter:grayscale(1) contrast(1.22);display:block}
+dialog[open] .modal-img{animation:modalImgZoom .6s var(--ease-expo) forwards}
+.modal-content{padding:24px}
+.modal-content h2{font:700 25px 'JetBrains Mono',monospace;margin:10px 0;color:var(--white)}
+.modal-content p{color:#a6a6a6;line-height:1.6}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.action{padding:12px 15px;background:var(--white);color:var(--black);border:1px solid var(--white);font:700 12px 'JetBrains Mono',monospace;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none;transition:transform .15s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.action:hover{background:#d8d8d8;border-color:#d8d8d8}
+.action:active{transform:scale(.96)}
+.action.copied{background:#161616;color:var(--white);border-color:var(--white);animation:copyPop .35s var(--ease-spring)}
+.action.secondary{background:transparent;color:#d4d4d4;border-color:#444;font-weight:600}
+.action.secondary:hover{border-color:var(--white);color:var(--white);background:rgba(255,255,255,.06)}
+.close{background:transparent;border:1px solid #383838;color:var(--silver);width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;cursor:pointer;transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .25s var(--ease-spring)}
+.close:hover{color:var(--black);background:var(--white);border-color:var(--white);transform:rotate(90deg)}
+
+/* HACKER UPGRADE (somente preto/branco/cinza) */
+body{background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:48px 48px}
+.ticker{position:relative;z-index:2;overflow:hidden;border-bottom:1px solid #1c1c1c;background:#070707;font:600 10.5px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.ticker-track{display:inline-flex;padding:7px 0;animation:tickerMove 40s linear infinite}
+.ticker-track span{padding:0 26px}
+.ticker-track b{color:#fff;font-weight:700}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+.hero-title{position:relative}
+.hero-title::before,.hero-title::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.hero-title::before{color:#fff;clip-path:inset(0 0 55% 0);animation:heroGlitchA 6s infinite}
+.hero-title::after{color:#8a8a8a;clip-path:inset(55% 0 0 0);animation:heroGlitchB 6s infinite}
+@keyframes heroGlitchA{0%,91%,100%{opacity:0;transform:translateX(0)}92%{opacity:.95;transform:translateX(-5px)}94%{opacity:.95;transform:translateX(4px)}96%{opacity:0}}
+@keyframes heroGlitchB{0%,92%,100%{opacity:0;transform:translateX(0)}93%{opacity:.9;transform:translateX(5px)}95%{opacity:.9;transform:translateX(-4px)}97%{opacity:0}}
+.terminal{position:relative;margin-top:34px;max-width:620px;border:1px solid #333;background:rgba(6,6,6,.92);font:12px/1.75 'JetBrains Mono',monospace;box-shadow:0 20px 60px #000}
+.terminal::before,.terminal::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--white);border-style:solid;pointer-events:none}
+.terminal::before{top:-2px;left:-2px;border-width:2px 0 0 2px}
+.terminal::after{bottom:-2px;right:-2px;border-width:0 2px 2px 0}
+.terminal-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #262626;background:#080808;color:var(--muted);font-size:10.5px;letter-spacing:.06em}
+.terminal-dot{width:8px;height:8px;border:1px solid #6a6a6a}
+.terminal-dot.fill{background:#fff;border-color:#fff}
+.terminal-title{margin-left:auto}
+.terminal-body{padding:14px 16px;min-height:150px;color:var(--silver)}
+.terminal-body .prompt{color:#fff;font-weight:700}
+.terminal-body .out{color:#8d8d8d}
+.terminal-body .ok{background:#fff;color:#000;padding:0 6px;font-weight:800}
+.t-cursor{display:inline-block;width:7px;height:13px;background:#fff;vertical-align:-2px;margin-left:2px;animation:blink .85s steps(1) infinite}
+
+/* EXTREME MONO UPGRADE */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spinA{to{--a:360deg}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes grainMove{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:78;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.8) 100%)}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:81;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");animation:grainMove .7s steps(6) infinite}
+html.has-cursor,html.has-cursor *{cursor:none!important}
+html.has-cursor dialog[open] *{cursor:auto!important}
+html.has-cursor dialog[open] button,html.has-cursor dialog[open] a{cursor:pointer!important}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:100000;mix-blend-mode:difference}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
+.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid #fff;border-radius:50%;transition:width .25s var(--ease-expo),height .25s var(--ease-expo),margin .25s var(--ease-expo),background-color .25s ease}
+.cur-ring.hot{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(255,255,255,.14)}
+.hero-title{background:linear-gradient(180deg,#fff 35%,#6a6a6a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-title::before,.hero-title::after{-webkit-text-fill-color:currentColor}
+h1{font-size:clamp(38px,7vw,74px)}
+.orb{position:absolute;top:250px;right:24px;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:0;opacity:.9}
+.orb i{position:absolute;border-radius:50%;border:1px solid #2c2c2c}
+.orb .r1{inset:0}
+.orb .r2{inset:36px;border:1px dashed #4a4a4a;animation:spin 46s linear infinite}
+.orb .r3{inset:84px;border:1px dotted #7a7a7a;animation:spin 26s linear infinite reverse}
+.orb .sweep{inset:0;border:0;background:conic-gradient(from 0deg,transparent 0 290deg,rgba(255,255,255,.3) 360deg);animation:spin 4.5s linear infinite}
+.orb .ch-h,.orb .ch-v{position:absolute;background:#2f2f2f}
+.orb .ch-h{left:0;right:0;top:50%;height:1px}
+.orb .ch-v{top:0;bottom:0;left:50%;width:1px}
+.orb::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff;box-shadow:0 0 18px #fff}
+.orb em{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font:600 10px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.2em;font-style:normal;white-space:nowrap}
+.mega{margin:60px 0 0;margin-left:calc(50% - 50vw);width:100vw;overflow:hidden;border-top:1px solid #222;border-bottom:1px solid #222;background:#030303;padding:10px 0}
+.mega-track{display:inline-flex;align-items:center;white-space:nowrap;animation:tickerMove 34s linear infinite}
+.mega:hover .mega-track{animation-play-state:paused}
+.mega-track span{font:800 clamp(54px,9vw,112px)/1 'JetBrains Mono',monospace;color:transparent;-webkit-text-stroke:1.5px #fff;letter-spacing:-.06em;padding:0 22px}
+.mega-track span:nth-of-type(2n){color:#fff;-webkit-text-stroke:0}
+.mega-track i{font-style:normal;font-size:30px;color:#6a6a6a}
+.card::after{content:"";position:absolute;inset:0;padding:1px;background:conic-gradient(from var(--a),transparent 0 72%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;pointer-events:none;z-index:7;animation:spinA 3s linear infinite;transition:opacity .3s ease}
+.card:hover::after{opacity:1}
+.cover-num{position:absolute;right:12px;bottom:-4px;z-index:3;font:800 68px/1 'JetBrains Mono',monospace;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5);letter-spacing:-.07em;pointer-events:none;transition:-webkit-text-stroke-color .3s ease,transform .5s var(--ease-expo)}
+.card:hover .cover-num{-webkit-text-stroke-color:#fff;transform:translateY(-6px)}
+@media (max-width:1000px){.orb{display:none}}
+
+/* ULTRA POLISH */
+.spot{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(560px circle at var(--sx,50%) var(--sy,30%),rgba(255,255,255,.075),transparent 70%)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent 0,#fff 50%,transparent 100%);background-size:200% 100%;opacity:.55;animation:shimmer 6s linear infinite}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.rv{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity .9s var(--ease-expo),transform .9s var(--ease-expo),filter .9s var(--ease-expo)}
+.rv.in{opacity:1;transform:none;filter:none}
+.mega-row{display:block;margin-top:2px}
+.mega-track.rev{animation-direction:reverse;animation-duration:52s}
+.mega-track.rev span{font-size:clamp(16px,2.2vw,24px);padding:8px 22px;-webkit-text-stroke:0;color:#7a7a7a;letter-spacing:.22em;font-weight:600}
+.mega-track.rev span:nth-of-type(2n){color:#fff}
+.section-head{display:flex;align-items:center;gap:18px;margin:70px 0 0}
+.section-head .sh-num{font:700 12px 'JetBrains Mono',monospace;color:var(--muted);border:1px solid #333;padding:5px 9px;letter-spacing:.1em}
+.section-head h2{margin:0;font:800 clamp(36px,6.5vw,72px)/1 'JetBrains Mono',monospace;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.5px #fff}
+.section-head .sh-line{flex:1;height:1px;background:linear-gradient(90deg,#fff,transparent)}
+.foot-mark{position:relative;z-index:2;text-align:center;font:800 clamp(64px,19vw,260px)/.82 'JetBrains Mono',monospace;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px #3a3a3a;overflow:hidden;padding:30px 0 0;margin-top:20px;user-select:none;transition:-webkit-text-stroke-color .6s ease;-webkit-mask-image:linear-gradient(to bottom,#000 25%,transparent 100%);mask-image:linear-gradient(to bottom,#000 25%,transparent 100%)}
+.foot-mark:hover{-webkit-text-stroke-color:#fff}
+
+.brand{gap:11px}
+.brand-mark{width:36px;height:36px;border-radius:8px;border:1px solid #2e2e2e;display:block}
+.boot-mark{width:26px;height:26px;border-radius:6px;border:1px solid #3a3a3a}
+/* KEYFRAMES */
+@keyframes blink{50%{opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lineReveal{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+@keyframes asciiSliceGlitch{0%,88%,100%{transform:translateX(0);clip-path:inset(0 0 0 0)}90%{transform:translateX(-4px);clip-path:inset(15% 0 55% 0)}92%{transform:translateX(5px);clip-path:inset(55% 0 12% 0)}94%{transform:translateX(-2px);clip-path:inset(30% 0 35% 0)}}
+@keyframes crtShutterExit{0%{opacity:1;transform:scale(1,1);filter:brightness(1)}25%{opacity:1;transform:scale(1.03,1) skewX(-2deg);filter:brightness(2.4)}60%{opacity:.85;transform:scale(1.12,.015);filter:brightness(3)}100%{opacity:0;transform:scale(1.2,0);filter:brightness(0)}}
+@keyframes crtScanSweep{0%{top:-120px}100%{top:105vh}}
+@keyframes laserSweep{0%{top:-8%}100%{top:108%}}
+@keyframes modalImgZoom{from{transform:scale(1.08);filter:grayscale(1) contrast(1.4) brightness(.7)}to{transform:scale(1);filter:grayscale(1) contrast(1.22) brightness(1)}}
+@keyframes copyPop{0%{transform:scale(.95)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes filterPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.65)}70%{box-shadow:0 0 0 11px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+/* RESPONSIVE */
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{gap:16px}.boot-columns{grid-template-columns:1fr}.boot-hex-panel{height:88px}}
+@media (max-width:580px){.nav{flex-wrap:wrap;padding:13px 16px;gap:12px}.brand{font-size:18px}nav{order:3;width:100%;justify-content:space-between}nav button{flex:1;text-align:center}.header-right{width:calc(100% - 115px)}.search-box{width:100%}main{padding:45px 16px}.filters{grid-template-columns:1fr 1fr;padding:14px}.reset{grid-column:1/-1}.grid{grid-template-columns:1fr}.cover{height:205px}footer{padding:20px 16px;flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.card{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body class="boot-locked">
+
+<section id="boot-screen" role="dialog" aria-modal="true" aria-label="Inicialização do sistema Void Hub">
+  <canvas id="boot-canvas" aria-hidden="true"></canvas>
+  <div class="boot-vignette" aria-hidden="true"></div>
+  <div class="boot-shell">
+    <div class="boot-header">
+      <div class="boot-header-left">
+        <img class="boot-mark" src="images/voidhub-icon.svg" alt="" width="26" height="26">
+        <span class="boot-led" aria-hidden="true"></span>
+        <span>ROOT@VOIDHUB // TTY0_SECURE_BOOT</span>
+      </div>
+      <button type="button" class="boot-skip-top" id="bootSkipTop">[ SKIP ]</button>
+    </div>
+    <div class="ascii-wrap" aria-hidden="true">
+<pre class="ascii-logo">██╗   ██╗ ██████╗ ██╗██████╗    ██╗  ██╗██╗   ██╗██████╗
+██║   ██║██╔═══██╗██║██╔══██╗   ██║  ██║██║   ██║██╔══██╗
+██║   ██║██║   ██║██║██║  ██║   ███████║██║   ██║██████╔╝
+╚██╗ ██╔╝██║   ██║██║██║  ██║   ██╔══██║██║   ██║██╔══██╗
+ ╚████╔╝ ╚██████╔╝██║██████╔╝   ██║  ██║╚██████╔╝██████╔╝
+  ╚═══╝   ╚═════╝ ╚═╝╚═════╝    ╚═╝  ╚═╝ ╚═════╝ ╚═════╝</pre>
+    </div>
+    <div class="boot-telemetry-strip">
+      <span>MODO: <strong>MONOCROMÁTICO // P&amp;B</strong></span>
+      <span>PAYLOADS: <strong id="bootPayloads">0 ARQUIVOS</strong></span>
+      <span id="bootClock">00:00:00</span>
+    </div>
+    <div class="boot-columns">
+      <div class="boot-log-feed" id="bootLogs" aria-live="polite"></div>
+      <div class="boot-hex-panel" aria-hidden="true">
+        <div class="boot-hex-head"><span>HEX_DECRYPT</span><span id="bootHexAddr">0x00F400</span></div>
+        <div class="boot-hex-body" id="bootHexBody"></div>
+      </div>
+    </div>
+    <div class="boot-progress-block">
+      <div class="boot-progress-top">
+        <span class="boot-progress-label" id="bootStatusText">DECRIPTOGRAFANDO PAYLOADS DO CATÁLOGO...</span>
+        <span class="boot-progress-pct" id="bootPct">0%</span>
+      </div>
+      <div class="boot-bar"><div class="boot-bar-fill" id="bootBarFill"></div></div>
+    </div>
+    <div class="boot-actions">
+      <span class="boot-shortcut">Pressione <kbd>ENTER</kbd> ou <kbd>ESPAÇO</kbd> para acessar</span>
+      <button type="button" class="boot-enter-btn" id="bootEnterBtn">[ ENTER_SYSTEM // ACCESS_DROP ]</button>
+    </div>
+  </div>
+</section>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="crt-refresh-bar" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<header id="header">
+  <div class="nav">
+    <a class="brand" id="brandLogo" href="#" aria-label="Void Hub início"><img class="brand-mark" src="images/voidhub-icon.svg" alt="" width="36" height="36"><span id="brandText">VOID HUB</span></a>
+    <nav id="gameNav" aria-label="Filtrar por jogo">
+      <div class="nav-pill" id="navPill" aria-hidden="true"></div>
+      <button class="active" data-game="">Todos</button>
+      <button data-game="Roblox">Roblox</button>
+      <button data-game="Minecraft">Minecraft</button>
+    </nav>
+    <div class="header-right">
+      <div class="search-box">
+        <input id="search" class="search" type="search" placeholder="Buscar mods…" autocomplete="off" aria-label="Buscar mods">
+      </div>
+      <button type="button" class="reboot-btn" id="rebootBtn" title="Reiniciar tela hacker">[ REBOOT ]</button>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span><b>[ VOID HUB ]</b></span><span>STATUS: <b>ONLINE</b></span><span>CONEXÃO: <b>SEGURA</b></span><span>MODO: <b>P&amp;B</b></span><span>ACESSO: <b>LIVRE</b></span><span><b>//</b></span>
+    <span><b>[ VOID HUB ]</b></span><span>STATUS: <b>ONLINE</b></span><span>CONEXÃO: <b>SEGURA</b></span><span>MODO: <b>P&amp;B</b></span><span>ACESSO: <b>LIVRE</b></span><span><b>//</b></span>
+  </div>
+</div>
+
+<main>
+  <div class="orb" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="sweep"></i><b class="ch-h"></b><b class="ch-v"></b><em>VOID//SCAN</em></div>
+  <div class="eyebrow" id="eyebrow">
+    <span id="eyebrowText">root@voidhub:~$ ./biblioteca --aberta</span>
+    <span class="eyebrow-cursor" aria-hidden="true"></span>
+  </div>
+  <h1><span class="hero-title" id="heroTitle" data-text="&gt; Bem-vindo ao VoidHub.">&gt; Bem-vindo ao VoidHub.</span></h1>
+  <p class="sub">Mods para Roblox e Minecraft. Encontre, explore e descubra novos conteúdos.</p>
+  <div class="stats">
+    <span class="stat" id="total">0 MODS NO DROP</span>
+    <span class="stat" id="freeStat">CATÁLOGO GRATUITO</span>
+  </div>
+
+  <div class="terminal" aria-hidden="true">
+    <div class="terminal-bar">
+      <span class="terminal-dot fill"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+      <span class="terminal-title">visitante@voidhub: ~</span>
+    </div>
+    <div class="terminal-body" id="termBody"></div>
+  </div>
+
+  <div class="mega" aria-hidden="true">
+    <div class="mega-track">
+      <span>VOID HUB</span><i>✦</i><span>NEW DROPS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i><span>VOID HUB</span><i>✦</i><span>NEW DROPS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i>
+      <span>VOID HUB</span><i>✦</i><span>NEW DROPS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i><span>VOID HUB</span><i>✦</i><span>NEW DROPS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i>
+    </div>
+    <div class="mega-row"><div class="mega-track rev"><span>// ACESSO LIVRE</span><span>// CONEXÃO SEGURA</span><span>// STATUS ONLINE</span><span>// MODO P&amp;B</span><span>// VOID HUB</span><span>// ACESSO LIVRE</span><span>// CONEXÃO SEGURA</span><span>// STATUS ONLINE</span><span>// MODO P&amp;B</span><span>// VOID HUB</span></div></div>
+  </div>
+
+  <div class="section-head">
+    <span class="sh-num">01</span>
+    <h2>CATÁLOGO</h2>
+    <span class="sh-line"></span>
+  </div>
+
+  <section class="filters" aria-label="Filtros">
+    <div class="field">
+      <label for="game" id="labelGame"> // JOGO</label>
+      <select id="game">
+        <option value="">Todos os jogos</option>
+        <option>Roblox</option>
+        <option>Minecraft</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="category" id="labelCategory"> // CATEGORIA</label>
+      <select id="category">
+        <option value="">Todas as categorias</option>
+      </select>
+    </div>
+    <button class="reset" id="reset">
+      <span class="reset-icon" aria-hidden="true">↻</span>
+      <span>[ LIMPAR FILTROS ]</span>
+    </button>
+  </section>
+
+  <div class="result" id="result" aria-live="polite">0 mods encontrados</div>
+  <section class="grid" id="grid" aria-label="Catálogo de mods"></section>
+</main>
+
+<div class="foot-mark" aria-hidden="true">VOID HUB</div>
+
+<footer>
+  <span>root@voidhub:~$ VOID HUB · Mods gratuitos. Novas formas de jogar.</span>
+  <div class="footer-links">
+    <button type="button" class="footer-reboot" id="footerReboot">[ REBOOT ]</button>
+    <!-- TROQUE o link abaixo pelo convite do seu Discord (já configurado) -->
+    <a href="https://discord.gg/P6ZUGetVE" target="_blank" rel="noopener noreferrer">Discord</a>
+  </div>
+</footer>
+
+<dialog id="detail">
+  <div class="modal-topbar">
+    <span id="modalTopId">INSPECT_PAYLOAD // 01</span>
+    <button class="close" id="close" aria-label="Fechar">×</button>
+  </div>
+  <div class="modal-img-wrap">
+    <img class="modal-img" id="modalImage" alt="">
+  </div>
+  <div class="modal-content">
+    <div class="tag" id="modalTag"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <div class="mono" id="modalDownloads" style="color:var(--white)"></div>
+    <div class="modal-actions">
+      <a class="action" id="downloadBtn" target="_blank" rel="noopener noreferrer" style="display:none">↓ BAIXAR MOD</a>
+      <button class="action secondary" id="copy">COPIAR INFORMAÇÕES</button>
+      <button class="action secondary" id="close2">VOLTAR AO CATÁLOGO</button>
+    </div>
+    <p class="mono" id="modalNote" style="font-size:10px;margin-top:16px;color:var(--muted)">LINK DE DOWNLOAD NÃO DISPONÍVEL PARA ESTE MOD.</p>
+  </div>
+</dialog>
+
+<script>
+/* =========================================================
+   LISTA DE MODS  (começa vazia)
+
+   COMO ADICIONAR UM MOD:
+   1. Copie o modelo de exemplo abaixo (as linhas dentro do comentário).
+   2. Cole dentro dos colchetes [ ] da lista, removendo o comentário.
+   3. Preencha os campos. Separe cada mod com vírgula.
+
+   CAMPOS:
+   - title       -> nome do mod
+   - game        -> "Roblox" ou "Minecraft" (escreva exatamente assim)
+   - category    -> ex.: "Texture Packs", "Skins", "Maps", "Scripts", "Tools", "Other"
+   - description -> texto curto sobre o mod
+   - downloads   -> texto exibido, ex.: "320 downloads"
+   - link        -> LINK DE DOWNLOAD. Precisa começar com http:// ou https://
+                    (Google Drive, Mediafire, MEGA, GitHub, seu site...)
+                    Deixe "" se ainda não tiver: o botão de baixar não aparece.
+   - image       -> IMAGEM DE CAPA. Pode ser:
+                    * link de imagem: "https://site.com/foto.jpg"
+                    * arquivo local ao lado deste HTML: "imagens/capa.png"
+                    Deixe "" para ficar sem imagem.
+
+   EXEMPLO (copie, cole na lista e edite):
+
+   {
+     "title": "Meu Primeiro Mod",
+     "game": "Minecraft",
+     "category": "Texture Packs",
+     "description": "Uma descrição curta do que o mod faz.",
+     "downloads": "0 downloads",
+     "link": "https://exemplo.com/meu-mod.zip",
+     "image": "https://exemplo.com/capa.jpg"
+   },
+
+   ========================================================= */
+const mods = [
+     {"title": "Krypton Client Crackeado","game": "Minecraft","category": "Tools","description": "Este e o Krypton Client crackeado, com todos os recursos da versão paga desbloqueados.","downloads": "0 downloads","link": "https://gofile.io/d/IJxpNUNj","image": "images/krypton.png"},
+];
+
+const $ = id => document.getElementById(id);
+const grid = $('grid'), search = $('search'), game = $('game'), category = $('category');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let activeGame = '';
+
+const categories = [...new Set(mods.map(m => m.category))].sort();
+categories.forEach(c => {
+  const o = document.createElement('option');
+  o.value = c;
+  o.textContent = c;
+  category.append(o);
+});
+
+/* TEXT SCRAMBLE */
+const GLITCH_CHARS = '!<>-_\\/[]{}—=+*^?#01';
+
+function scrambleText(el, finalText, duration = 560) {
+  if (!el) return;
+  if (prefersReducedMotion) { el.textContent = finalText; return; }
+  if (el._scrambleRaf) cancelAnimationFrame(el._scrambleRaf);
+  const start = performance.now();
+  const len = finalText.length;
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const lockIndex = Math.floor(progress * len);
+    let out = '';
+    for (let i = 0; i < len; i++) {
+      if (finalText[i] === ' ') out += ' ';
+      else if (i < lockIndex) out += finalText[i];
+      else out += GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)];
+    }
+    el.textContent = out;
+    if (progress < 1) el._scrambleRaf = requestAnimationFrame(step);
+    else el.textContent = finalText;
+  }
+  el._scrambleRaf = requestAnimationFrame(step);
+}
+
+/* BOOT OVERLAY */
+const bootScreen = $('boot-screen');
+const bootLogs = $('bootLogs');
+const bootHexBody = $('bootHexBody');
+const bootHexAddr = $('bootHexAddr');
+const bootPct = $('bootPct');
+const bootBarFill = $('bootBarFill');
+const bootStatusText = $('bootStatusText');
+
+let isBooting = true;
+let bootRaf = null;
+let bootMatrixRaf = null;
+let bootHexTimer = null;
+
+const BOOT_LOGS = [
+  { at: 4,  tag: '[OK]', cls: 'tag-ok',  text: 'MOUNTING /DEV/VOIDHUB_VFS...' },
+  { at: 20, tag: '[OK]', cls: 'tag-ok',  text: 'ALLOCATING MONOCHROME FRAMEBUFFER 100% B&W...' },
+  { at: 38, tag: '[OK]', cls: 'tag-ok',  text: `DECRYPTING ${mods.length} PAYLOADS (ROBLOX / MINECRAFT)...` },
+  { at: 58, tag: '[OK]', cls: 'tag-ok',  text: 'BYPASSING FIREWALL // PORT 443 TUNNEL OPEN...' },
+  { at: 78, tag: '[OK]', cls: 'tag-ok',  text: `VERIFYING SHA-256 CHECKSUMS... ${mods.length}/${mods.length} VALID` },
+  { at: 94, tag: '[>>]', cls: 'tag-sys', text: 'ESTABLISHING ROOT SHELL... ACCESS GRANTED' }
+];
+
+function runBootMatrix() {
+  const canvas = $('boot-canvas');
+  if (!canvas || prefersReducedMotion) return;
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+  const fontSize = 14;
+  let cols = Math.floor(w / fontSize);
+  let drops = Array(cols).fill(1);
+  const glyphs = '01#/>[]0123456789ABCDEF';
+
+  const onResize = () => {
+    if (!isBooting) return;
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    cols = Math.floor(w / fontSize);
+    drops = Array(cols).fill(1);
+  };
+  window.addEventListener('resize', onResize);
+
+  let last = 0;
+  function draw(now) {
+    if (!isBooting) { window.removeEventListener('resize', onResize); return; }
+    if (now - last > 36) {
+      last = now;
+      ctx.fillStyle = 'rgba(3, 3, 3, 0.16)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+      for (let i = 0; i < drops.length; i++) {
+        const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+        ctx.fillStyle = Math.random() > 0.85 ? '#ffffff' : '#7a7a7a';
+        ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > h && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    bootMatrixRaf = requestAnimationFrame(draw);
+  }
+  bootMatrixRaf = requestAnimationFrame(draw);
+}
+
+function updateBootHex() {
+  const hex = [];
+  for (let i = 0; i < 40; i++) hex.push(Math.floor(Math.random() * 256).toString(16).padStart(2, '0').toUpperCase());
+  bootHexBody.textContent = hex.join(' ');
+  bootHexAddr.textContent = '0x00F4' + Math.floor(Math.random() * 256).toString(16).padStart(2, '0').toUpperCase();
+}
+
+function updateBootClock() {
+  const d = new Date();
+  $('bootClock').textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+}
+updateBootClock();
+setInterval(updateBootClock, 1000);
+
+function exitBootScreen() {
+  if (!isBooting) return;
+  isBooting = false;
+  if (bootRaf) cancelAnimationFrame(bootRaf);
+  if (bootMatrixRaf) cancelAnimationFrame(bootMatrixRaf);
+  if (bootHexTimer) clearInterval(bootHexTimer);
+
+  bootPct.textContent = '100%';
+  bootBarFill.style.width = '100%';
+  bootStatusText.textContent = 'ACCESS_GRANTED // LOADING CATALOG...';
+  bootScreen.classList.add('shutter-exit');
+  document.body.classList.remove('boot-locked');
+
+  setTimeout(() => {
+    bootScreen.style.display = 'none';
+    bootScreen.classList.remove('shutter-exit');
+    updateNavPill();
+    scrambleText($('eyebrowText'), 'root@voidhub:~$ ./biblioteca --aberta', 580);
+    scrambleText($('heroTitle'), '> Bem-vindo ao VoidHub.', 720);
+    scrambleText($('total'), `${mods.length} MODS NO DROP`, 520);
+    render();
+    runTerminal();
+    initReveal();
+  }, prefersReducedMotion ? 20 : 620);
+}
+
+function startBootScreen() {
+  isBooting = true;
+  document.body.classList.add('boot-locked');
+  bootScreen.style.display = 'flex';
+  bootScreen.classList.remove('shutter-exit');
+  bootLogs.replaceChildren();
+  bootPct.textContent = '0%';
+  bootBarFill.style.width = '0%';
+  bootStatusText.textContent = 'DECRIPTOGRAFANDO PAYLOADS DO CATÁLOGO...';
+
+  const logged = new Set();
+  updateBootHex();
+  bootHexTimer = setInterval(updateBootHex, 85);
+  runBootMatrix();
+
+  const duration = prefersReducedMotion ? 250 : 2500;
+  const start = performance.now();
+
+  function frame(now) {
+    if (!isBooting) return;
+    const pct = Math.min(Math.floor(((now - start) / duration) * 100), 100);
+    bootPct.textContent = `${pct}%`;
+    bootBarFill.style.width = `${pct}%`;
+
+    BOOT_LOGS.forEach((entry, idx) => {
+      if (pct >= entry.at && !logged.has(idx)) {
+        logged.add(idx);
+        const row = document.createElement('div');
+        row.className = 'boot-line';
+        row.innerHTML = `<span class="${entry.cls}">${entry.tag}</span><span>${entry.text}</span>`;
+        bootLogs.appendChild(row);
+        bootStatusText.textContent = entry.text;
+      }
+    });
+
+    if (pct < 100) bootRaf = requestAnimationFrame(frame);
+    else setTimeout(exitBootScreen, 240);
+  }
+  bootRaf = requestAnimationFrame(frame);
+}
+
+$('bootEnterBtn').addEventListener('click', exitBootScreen);
+$('bootSkipTop').addEventListener('click', exitBootScreen);
+$('rebootBtn').addEventListener('click', startBootScreen);
+$('footerReboot').addEventListener('click', startBootScreen);
+
+document.addEventListener('keydown', e => {
+  if (isBooting && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    exitBootScreen();
+  }
+});
+
+/* NAV PILL */
+function updateNavPill() {
+  const pill = $('navPill');
+  const activeBtn = $('gameNav').querySelector('button.active');
+  if (!activeBtn || !pill) return;
+  pill.style.width = `${activeBtn.offsetWidth}px`;
+  pill.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+}
+
+/* CARD TILT + SPOTLIGHT */
+function attachCardMotion(card) {
+  if (prefersReducedMotion) return;
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rx = (((y - rect.height / 2) / (rect.height / 2)) * -5).toFixed(2);
+    const ry = (((x - rect.width / 2) / (rect.width / 2)) * 5).toFixed(2);
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+    card.style.transition = 'border-color 0.2s ease, box-shadow 0.2s ease';
+    card.style.transform = `translateY(-5px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s ease';
+    card.style.transform = 'translateY(0) rotateX(0deg) rotateY(0deg)';
+  });
+}
+
+/* FILTER + RENDER */
+function filtered() {
+  const q = search.value.trim().toLocaleLowerCase('pt-BR');
+  return mods.filter(m =>
+    (!game.value || m.game === game.value) &&
+    (!category.value || m.category === category.value) &&
+    (!activeGame || m.game === activeGame) &&
+    (!q || [m.title, m.description, m.game, m.category].join(' ').toLocaleLowerCase('pt-BR').includes(q))
+  );
+}
+
+function render() {
+  const list = filtered();
+  grid.replaceChildren();
+
+  scrambleText($('result'), `${list.length} ${list.length === 1 ? 'mod encontrado' : 'mods encontrados'}`, 320);
+  $('total').textContent = `${mods.length} MODS NO DROP`;
+
+  if (!list.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = mods.length ? 'NENHUM MOD ENCONTRADO // TENTE OUTRA BUSCA' : 'NENHUM MOD NO CATÁLOGO AINDA // ADICIONE MODS NA LISTA "mods" DO CÓDIGO';
+    grid.append(empty);
+    return;
+  }
+
+  list.forEach((m, idx) => {
+    const modNum = mods.indexOf(m) + 1;
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Ver detalhes de ${m.title}`);
+    card.style.setProperty('--delay', `${Math.min(idx * 40, 480)}ms`);
+
+    ['tl', 'tr', 'bl', 'br'].forEach(pos => {
+      const b = document.createElement('span');
+      b.className = `bracket ${pos}`;
+      b.setAttribute('aria-hidden', 'true');
+      card.append(b);
+    });
+
+    const cover = document.createElement('div');
+    cover.className = 'cover';
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.alt = '';
+    if (m.image) img.src = m.image; else img.style.display = 'none';
+    img.onerror = () => { img.style.display = 'none'; };
+    cover.append(img);
+    const num = document.createElement('span');
+    num.className = 'cover-num';
+    num.textContent = String(modNum).padStart(2, '0');
+    cover.append(num);
+
+    const body = document.createElement('div');
+    body.className = 'body';
+
+    const tag = document.createElement('div');
+    tag.className = 'tag';
+    tag.innerHTML = `<span>${m.game} / ${m.category}</span><span>#${String(modNum).padStart(2, '0')}</span>`;
+
+    const title = document.createElement('div');
+    title.className = 'title';
+    title.textContent = m.title;
+
+    const desc = document.createElement('div');
+    desc.className = 'desc';
+    desc.textContent = m.description;
+
+    const downloadsRow = document.createElement('div');
+    downloadsRow.className = 'downloads-row';
+
+    const downloads = document.createElement('div');
+    downloads.className = 'downloads';
+    downloads.innerHTML = `<span class="arrow">↓</span><span>${m.downloads}</span>`;
+
+    const inspect = document.createElement('span');
+    inspect.className = 'card-inspect';
+    inspect.textContent = '[ ABRIR ]';
+
+    downloadsRow.append(downloads, inspect);
+    body.append(tag, title, desc, downloadsRow);
+    card.append(cover, body);
+
+    attachCardMotion(card);
+
+    card.addEventListener('mouseenter', () => scrambleText(title, m.title, 300));
+    card.addEventListener('click', () => openDetail(m, modNum));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDetail(m, modNum);
+      }
+    });
+
+    grid.append(card);
+  });
+}
+
+/* DETAIL MODAL */
+const detailDialog = $('detail');
+let copyTimer = null;
+
+function openDetail(m, modNum = 1) {
+  detailDialog.classList.remove('closing');
+  $('modalTopId').textContent = `INSPECT_PAYLOAD // ${String(modNum).padStart(2, '0')}`;
+  if (m.image) $('modalImage').src = m.image; else $('modalImage').removeAttribute('src');
+  $('modalImage').style.display = m.image ? 'block' : 'none';
+  $('modalTag').textContent = `${m.game} / ${m.category}`;
+  $('modalTitle').textContent = m.title;
+  $('modalDesc').textContent = m.description;
+  $('modalDownloads').textContent = `↓ ${m.downloads}`;
+
+  /* Botão de download: aparece só se o mod tiver "link" válido (http/https) */
+  const dl = $('downloadBtn');
+  const note = $('modalNote');
+  const hasLink = /^https?:\/\//i.test((m.link || '').trim());
+  dl.style.display = hasLink ? 'inline-flex' : 'none';
+  note.style.display = hasLink ? 'none' : 'block';
+  if (hasLink) dl.href = m.link.trim();
+  else dl.removeAttribute('href');
+
+  const copyBtn = $('copy');
+  copyBtn.classList.remove('copied');
+  copyBtn.textContent = 'COPIAR INFORMAÇÕES';
+  if (copyTimer) clearTimeout(copyTimer);
+
+  copyBtn.onclick = async () => {
+    const text = `${m.title}\n${m.game} / ${m.category}\n${m.description}${hasLink ? '\n' + m.link.trim() : ''}`;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      copyBtn.classList.add('copied');
+      copyBtn.textContent = '[ COPIADO PARA CLIPBOARD ]';
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtn.classList.remove('copied');
+        copyBtn.textContent = 'COPIAR INFORMAÇÕES';
+      }, 2200);
+    } else {
+      copyBtn.textContent = 'CÓPIA INDISPONÍVEL';
+    }
+  };
+
+  detailDialog.showModal();
+  scrambleText($('modalTitle'), m.title, 420);
+}
+
+function closeDetail() {
+  if (!detailDialog.open || detailDialog.classList.contains('closing')) return;
+  if (prefersReducedMotion) { detailDialog.close(); return; }
+  detailDialog.classList.add('closing');
+  setTimeout(() => {
+    detailDialog.classList.remove('closing');
+    if (detailDialog.open) detailDialog.close();
+  }, 230);
+}
+
+/* HOVER GLITCH + CONTROLS */
+$('brandLogo').addEventListener('mouseenter', () => scrambleText($('brandText'), 'VOID HUB', 360));
+$('heroTitle').addEventListener('mouseenter', () => scrambleText($('heroTitle'), '> Bem-vindo ao VoidHub.', 520));
+$('eyebrow').addEventListener('mouseenter', () => scrambleText($('eyebrowText'), 'root@voidhub:~$ ./biblioteca --aberta', 480));
+$('labelGame').addEventListener('mouseenter', () => scrambleText($('labelGame'), ' // JOGO', 320));
+$('labelCategory').addEventListener('mouseenter', () => scrambleText($('labelCategory'), ' // CATEGORIA', 360));
+$('total').addEventListener('mouseenter', () => scrambleText($('total'), `${mods.length} MODS NO DROP`, 360));
+$('freeStat').addEventListener('mouseenter', () => scrambleText($('freeStat'), 'CATÁLOGO GRATUITO', 360));
+
+search.addEventListener('input', render);
+
+game.addEventListener('change', () => {
+  activeGame = '';
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.game === game.value));
+  updateNavPill();
+  render();
+});
+
+category.addEventListener('change', render);
+
+document.querySelectorAll('nav button').forEach(b => {
+  b.addEventListener('click', () => {
+    activeGame = b.dataset.game;
+    game.value = activeGame;
+    document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b));
+    updateNavPill();
+    render();
+  });
+});
+
+$('reset').addEventListener('click', () => {
+  const btn = $('reset');
+  btn.classList.remove('pulse');
+  void btn.offsetWidth;
+  btn.classList.add('pulse');
+  search.value = '';
+  game.value = '';
+  category.value = '';
+  activeGame = '';
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', !b.dataset.game));
+  updateNavPill();
+  render();
+});
+
+$('close').addEventListener('click', closeDetail);
+$('close2').addEventListener('click', closeDetail);
+detailDialog.addEventListener('click', e => { if (e.target === detailDialog) closeDetail(); });
+detailDialog.addEventListener('cancel', e => { e.preventDefault(); closeDetail(); });
+
+document.addEventListener('keydown', e => {
+  if (!isBooting && e.key === '/' && document.activeElement !== search && !detailDialog.open && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    search.focus();
+  }
+});
+
+/* BACKGROUND CANVAS */
+let scrollVelocity = 0;
+let lastScrollY = window.scrollY || 0;
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  scrollVelocity = Math.min(Math.abs(scrollTop - lastScrollY) * 0.15, 6);
+  lastScrollY = scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+  $('scrollProgress').style.transform = `scaleX(${progress})`;
+  $('header').classList.toggle('scrolled', scrollTop > 16);
+}, { passive: true });
+
+function initMonochromeCanvas() {
+  if (prefersReducedMotion) return;
+  const canvas = $('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let width = 0, height = 0;
+  let streams = [];
+  let reticles = [];
+  const mouse = { x: -9999, y: -9999 };
+  const chars = '01#/>[]0123456789ABCDEF';
+
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  document.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    const streamCount = Math.min(Math.floor(width / 54), 30);
+    streams = Array.from({ length: streamCount }, (_, i) => ({
+      x: i * 54 + Math.random() * 22,
+      y: Math.random() * height,
+      speed: 0.65 + Math.random() * 0.95,
+      char: chars[Math.floor(Math.random() * chars.length)],
+      alpha: 0.08 + Math.random() * 0.14
+    }));
+    const reticleCount = Math.min(Math.floor((width * height) / 42000), 28);
+    reticles = Array.from({ length: reticleCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: (Math.random() - 0.5) * 0.28,
+      size: 4 + Math.random() * 4,
+      isDiamond: Math.random() < 0.45
+    }));
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    scrollVelocity *= 0.9;
+
+    ctx.font = '11px "JetBrains Mono", monospace';
+    for (let i = 0; i < streams.length; i++) {
+      const s = streams[i];
+      s.y += s.speed + scrollVelocity;
+      if (Math.random() < 0.04) s.char = chars[Math.floor(Math.random() * chars.length)];
+      if (s.y > height + 20) s.y = -20;
+      ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+      ctx.fillText(s.char, s.x, s.y);
+    }
+
+    for (let i = 0; i < reticles.length; i++) {
+      const r = reticles[i];
+      r.x += r.vx;
+      r.y += r.vy;
+      if (r.x < 0 || r.x > width) r.vx *= -1;
+      if (r.y < 0 || r.y > height) r.vy *= -1;
+
+      const mdx = mouse.x - r.x;
+      const mdy = mouse.y - r.y;
+      const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+      if (mDist < 190 && mDist > 1) {
+        r.x -= (mdx / mDist) * 0.3;
+        r.y -= (mdy / mDist) * 0.3;
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - mDist / 190) * 0.22})`;
+        ctx.lineWidth = 0.8;
+        ctx.moveTo(r.x, r.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      if (r.isDiamond) {
+        ctx.moveTo(r.x, r.y - r.size);
+        ctx.lineTo(r.x + r.size, r.y);
+        ctx.lineTo(r.x, r.y + r.size);
+        ctx.lineTo(r.x - r.size, r.y);
+        ctx.closePath();
+      } else {
+        ctx.moveTo(r.x - r.size, r.y);
+        ctx.lineTo(r.x + r.size, r.y);
+        ctx.moveTo(r.x, r.y - r.size);
+        ctx.lineTo(r.x, r.y + r.size);
+      }
+      ctx.stroke();
+
+      for (let j = i + 1; j < reticles.length; j++) {
+        const r2 = reticles[j];
+        const dx = r.x - r2.x;
+        const dy = r.y - r2.y;
+        const dSq = dx * dx + dy * dy;
+        if (dSq < 15000) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dSq / 15000) * 0.08})`;
+          ctx.lineWidth = 0.6;
+          ctx.moveTo(r.x, r.y);
+          ctx.lineTo(r2.x, r2.y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(animate);
+}
+
+/* TERMINAL ANIMADO */
+let termToken = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function runTerminal() {
+  const body = $('termBody');
+  if (!body) return;
+  const token = ++termToken;
+  body.replaceChildren();
+  const script = [
+    { cmd: 'whoami', out: 'visitante@voidhub' },
+    { cmd: 'ls ./mods | wc -l', out: `${mods.length} arquivos` },
+    { cmd: 'ping -c1 voidhub', out: '64 bytes: tempo=1ms' },
+    { cmd: 'status', out: 'ONLINE', ok: true }
+  ];
+  const cursor = document.createElement('span');
+  cursor.className = 't-cursor';
+
+  for (const step of script) {
+    if (token !== termToken) return;
+    const line = document.createElement('div');
+    const prompt = document.createElement('span');
+    prompt.className = 'prompt';
+    prompt.textContent = '$ ';
+    const cmd = document.createElement('span');
+    line.append(prompt, cmd, cursor);
+    body.append(line);
+
+    if (prefersReducedMotion) cmd.textContent = step.cmd;
+    else for (const ch of step.cmd) {
+      if (token !== termToken) return;
+      cmd.textContent += ch;
+      await sleep(40 + Math.random() * 50);
+    }
+    if (!prefersReducedMotion) await sleep(240);
+
+    const out = document.createElement('div');
+    out.className = 'out';
+    if (step.ok) {
+      const tagEl = document.createElement('span');
+      tagEl.className = 'ok';
+      tagEl.textContent = step.out;
+      out.append(tagEl);
+    } else {
+      out.textContent = step.out;
+    }
+    body.append(out);
+    if (!prefersReducedMotion) await sleep(200);
+  }
+  if (token !== termToken) return;
+  const last = document.createElement('div');
+  const p = document.createElement('span');
+  p.className = 'prompt';
+  p.textContent = '$ ';
+  last.append(p, cursor);
+  body.append(last);
+}
+
+/* CURSOR PERSONALIZADO (preto e branco) */
+(function () {
+  if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+  const dot = document.createElement('div');
+  const ring = document.createElement('div');
+  dot.className = 'cur-dot';
+  ring.className = 'cur-ring';
+  document.body.append(dot, ring);
+  document.documentElement.classList.add('has-cursor');
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px)`;
+    const t = e.target.closest && e.target.closest('a, button, select, input, .card, [role="button"]');
+    ring.classList.toggle('hot', !!t);
+  }, { passive: true });
+  (function loop() {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* SPOTLIGHT + PARALLAX DO RADAR */
+(function () {
+  if (prefersReducedMotion) return;
+  const spot = $('spot');
+  const orb = document.querySelector('.orb');
+  if (orb) orb.style.transition = 'transform .45s ease-out';
+  window.addEventListener('mousemove', e => {
+    spot.style.setProperty('--sx', e.clientX + 'px');
+    spot.style.setProperty('--sy', e.clientY + 'px');
+    if (orb) {
+      const dx = e.clientX / window.innerWidth - 0.5;
+      const dy = e.clientY / window.innerHeight - 0.5;
+      orb.style.transform = `translate(${(-dx * 28).toFixed(1)}px, ${(-dy * 28).toFixed(1)}px)`;
+    }
+  }, { passive: true });
+})();
+
+/* REVEAL AO ROLAR */
+let revealInit = false;
+function initReveal() {
+  if (revealInit || prefersReducedMotion || !('IntersectionObserver' in window)) return;
+  revealInit = true;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.stats, .terminal, .mega, .section-head, .filters, .foot-mark').forEach((el, i) => {
+    el.style.transitionDelay = `${Math.min(i * 80, 400)}ms`;
+    el.classList.add('rv');
+    io.observe(el);
+  });
+}
+
+/* INIT */
+window.addEventListener('resize', updateNavPill);
+window.addEventListener('DOMContentLoaded', () => {
+  $('bootPayloads').textContent = `${mods.length} ARQUIVOS`;
+  updateNavPill();
+  render();
+  initMonochromeCanvas();
+  startBootScreen();
+});
+</script>
+</body>
+</html>
