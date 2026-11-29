@@ -249,7 +249,7 @@ h1{font-size:clamp(38px,7vw,74px)}
 .mega-track span{font:800 clamp(54px,9vw,112px)/1 'JetBrains Mono',monospace;color:transparent;-webkit-text-stroke:1.5px #fff;letter-spacing:-.06em;padding:0 22px}
 .mega-track span:nth-of-type(2n){color:#fff;-webkit-text-stroke:0}
 .mega-track i{font-style:normal;font-size:30px;color:#6a6a6a}
-.card::after{content:"";position:absolute;inset:0;padding:1px;background:conic-gradient(from var(--a),transparent 0 72%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;pointer-events:none;z-index:7;animation:spinA 3s linear infinite;transition:opacity .3s ease}
+.card::after{content:"";position:absolute;inset:0;padding:1px;background:conic-gradient(from var(--a),transparent 0 72%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;pointer-events:none;z-index:7;animation:spinA 3s linear infinite;transition:opacity .3s ease}
 .card:hover::after{opacity:1}
 .cover-num{position:absolute;right:12px;bottom:-4px;z-index:3;font:800 68px/1 'JetBrains Mono',monospace;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5);letter-spacing:-.07em;pointer-events:none;transition:-webkit-text-stroke-color .3s ease,transform .5s var(--ease-expo)}
 .card:hover .cover-num{-webkit-text-stroke-color:#fff;transform:translateY(-6px)}
@@ -381,7 +381,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
   <h1><span class="hero-title" id="heroTitle" data-text="&gt; Bem-vindo ao VoidHub.">&gt; Bem-vindo ao VoidHub.</span></h1>
   <p class="sub">Mods para Roblox e Minecraft. Encontre, explore e descubra novos conteúdos.</p>
   <div class="stats">
-    <span class="stat" id="total">0 MODS NO DROP</span>
+    <span class="stat" id="total">0 MODS NO VOID HUB</span>
     <span class="stat" id="freeStat">CATÁLOGO GRATUITO</span>
   </div>
 
