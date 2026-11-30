@@ -664,7 +664,7 @@ function exitBootScreen() {
     updateNavPill();
     scrambleText($('eyebrowText'), 'root@voidhub:~$ ./biblioteca --aberta', 580);
     scrambleText($('heroTitle'), '> Bem-vindo ao VoidHub.', 720);
-    scrambleText($('total'), `${mods.length} MODS NO VOID HUB`, 520);
+    scrambleText($('total'), `${mods.length} MODS NO DROP`, 520);
     render();
     runTerminal();
     initReveal();
@@ -769,7 +769,7 @@ function render() {
   grid.replaceChildren();
 
   scrambleText($('result'), `${list.length} ${list.length === 1 ? 'mod encontrado' : 'mods encontrados'}`, 320);
-  $('total').textContent = `${mods.length} MODS NO VOID HUB`;
+  $('total').textContent = `${mods.length} MODS NO DROP`;
 
   if (!list.length) {
     const empty = document.createElement('div');
@@ -935,7 +935,7 @@ $('heroTitle').addEventListener('mouseenter', () => scrambleText($('heroTitle'),
 $('eyebrow').addEventListener('mouseenter', () => scrambleText($('eyebrowText'), 'root@voidhub:~$ ./biblioteca --aberta', 480));
 $('labelGame').addEventListener('mouseenter', () => scrambleText($('labelGame'), ' // JOGO', 320));
 $('labelCategory').addEventListener('mouseenter', () => scrambleText($('labelCategory'), ' // CATEGORIA', 360));
-$('total').addEventListener('mouseenter', () => scrambleText($('total'), `${mods.length} MODS NO VOID HUB));
+$('total').addEventListener('mouseenter', () => scrambleText($('total'), `${mods.length} MODS NO DROP`, 360));
 $('freeStat').addEventListener('mouseenter', () => scrambleText($('freeStat'), 'CATÁLOGO GRATUITO', 360));
 
 search.addEventListener('input', render);
