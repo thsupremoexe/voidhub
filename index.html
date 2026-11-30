@@ -222,13 +222,6 @@ body{background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px
 @keyframes grainMove{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:78;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.8) 100%)}
 .grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:81;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");animation:grainMove .7s steps(6) infinite}
-html.has-cursor,html.has-cursor *{cursor:none!important}
-html.has-cursor dialog[open] *{cursor:auto!important}
-html.has-cursor dialog[open] button,html.has-cursor dialog[open] a{cursor:pointer!important}
-.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:100000;mix-blend-mode:difference}
-.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
-.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid #fff;border-radius:50%;transition:width .25s var(--ease-expo),height .25s var(--ease-expo),margin .25s var(--ease-expo),background-color .25s ease}
-.cur-ring.hot{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(255,255,255,.14)}
 .hero-title{background:linear-gradient(180deg,#fff 35%,#6a6a6a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero-title::before,.hero-title::after{-webkit-text-fill-color:currentColor}
 h1{font-size:clamp(38px,7vw,74px)}
@@ -249,7 +242,7 @@ h1{font-size:clamp(38px,7vw,74px)}
 .mega-track span{font:800 clamp(54px,9vw,112px)/1 'JetBrains Mono',monospace;color:transparent;-webkit-text-stroke:1.5px #fff;letter-spacing:-.06em;padding:0 22px}
 .mega-track span:nth-of-type(2n){color:#fff;-webkit-text-stroke:0}
 .mega-track i{font-style:normal;font-size:30px;color:#6a6a6a}
-.card::after{content:"";position:absolute;inset:0;padding:1px;background:conic-gradient(from var(--a),transparent 0 72%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;pointer-events:none;z-index:7;animation:spinA 3s linear infinite;transition:opacity .3s ease}
+.card::after{content:"";position:absolute;inset:0;padding:1px;background:conic-gradient(from var(--a),transparent 0 72%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;pointer-events:none;z-index:7;animation:spinA 3s linear infinite;transition:opacity .3s ease}
 .card:hover::after{opacity:1}
 .cover-num{position:absolute;right:12px;bottom:-4px;z-index:3;font:800 68px/1 'JetBrains Mono',monospace;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5);letter-spacing:-.07em;pointer-events:none;transition:-webkit-text-stroke-color .3s ease,transform .5s var(--ease-expo)}
 .card:hover .cover-num{-webkit-text-stroke-color:#fff;transform:translateY(-6px)}
@@ -381,7 +374,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
   <h1><span class="hero-title" id="heroTitle" data-text="&gt; Bem-vindo ao VoidHub.">&gt; Bem-vindo ao VoidHub.</span></h1>
   <p class="sub">Mods para Roblox e Minecraft. Encontre, explore e descubra novos conteúdos.</p>
   <div class="stats">
-    <span class="stat" id="total">0 MODS NO VOID HUB</span>
+    <span class="stat" id="total">0 MODS NO DROP</span>
     <span class="stat" id="freeStat">CATÁLOGO GRATUITO</span>
   </div>
 
@@ -439,7 +432,8 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
   <div class="footer-links">
     <button type="button" class="footer-reboot" id="footerReboot">[ REBOOT ]</button>
     <!-- TROQUE o link abaixo pelo convite do seu Discord (já configurado) -->
-    <a href="https://discord.com/invite/gpr2KueG8s" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://discord.gg/P6ZUGetVE" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://guns.lol/thsupremo.exe" target="_blank" rel="noopener noreferrer">guns.lol</a>
   </div>
 </footer>
 
@@ -502,7 +496,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
 
    ========================================================= */
 const mods = [
-     {"title": "Krypton Client Crackeado","game": "Minecraft","category": "Tools","description": "Este e o Krypton Client crackeado, com todos os recursos da versão paga desbloqueados.", "link": "https://gofile.io/d/IJxpNUNj","image": "images/krypton.png"},
+     {"title": "Krypton Client Crackeado","game": "Minecraft","category": "Tools","description": "Este e o Krypton Client crackeado, com todos os recursos da versão paga desbloqueados.","downloads": "0 downloads","link": "https://gofile.io/d/IJxpNUNj","image": "images/krypton.png"},
 ];
 
 const $ = id => document.getElementById(id);
@@ -640,7 +634,7 @@ function exitBootScreen() {
     updateNavPill();
     scrambleText($('eyebrowText'), 'root@voidhub:~$ ./biblioteca --aberta', 580);
     scrambleText($('heroTitle'), '> Bem-vindo ao VoidHub.', 720);
-    scrambleText($('total'), `${mods.length} MODS NO VOID`, 520);
+    scrambleText($('total'), `${mods.length} MODS NO DROP`, 520);
     render();
     runTerminal();
     initReveal();
@@ -745,7 +739,7 @@ function render() {
   grid.replaceChildren();
 
   scrambleText($('result'), `${list.length} ${list.length === 1 ? 'mod encontrado' : 'mods encontrados'}`, 320);
-  $('total').textContent = `${mods.length} MODS NO VOID HUB`;
+  $('total').textContent = `${mods.length} MODS NO DROP`;
 
   if (!list.length) {
     const empty = document.createElement('div');
@@ -911,7 +905,7 @@ $('heroTitle').addEventListener('mouseenter', () => scrambleText($('heroTitle'),
 $('eyebrow').addEventListener('mouseenter', () => scrambleText($('eyebrowText'), 'root@voidhub:~$ ./biblioteca --aberta', 480));
 $('labelGame').addEventListener('mouseenter', () => scrambleText($('labelGame'), ' // JOGO', 320));
 $('labelCategory').addEventListener('mouseenter', () => scrambleText($('labelCategory'), ' // CATEGORIA', 360));
-$('total').addEventListener('mouseenter', () => scrambleText($('total'), `${mods.length} MODS NO VOID HUB`, 360));
+$('total').addEventListener('mouseenter', () => scrambleText($('total'), `${mods.length} MODS NO DROP`, 360));
 $('freeStat').addEventListener('mouseenter', () => scrambleText($('freeStat'), 'CATÁLOGO GRATUITO', 360));
 
 search.addEventListener('input', render);
@@ -1142,30 +1136,6 @@ async function runTerminal() {
   last.append(p, cursor);
   body.append(last);
 }
-
-/* CURSOR PERSONALIZADO (preto e branco) */
-(function () {
-  if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
-  const dot = document.createElement('div');
-  const ring = document.createElement('div');
-  dot.className = 'cur-dot';
-  ring.className = 'cur-ring';
-  document.body.append(dot, ring);
-  document.documentElement.classList.add('has-cursor');
-  let mx = -100, my = -100, rx = -100, ry = -100;
-  window.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.transform = `translate(${mx}px, ${my}px)`;
-    const t = e.target.closest && e.target.closest('a, button, select, input, .card, [role="button"]');
-    ring.classList.toggle('hot', !!t);
-  }, { passive: true });
-  (function loop() {
-    rx += (mx - rx) * 0.18;
-    ry += (my - ry) * 0.18;
-    ring.style.transform = `translate(${rx}px, ${ry}px)`;
-    requestAnimationFrame(loop);
-  })();
-})();
 
 /* SPOTLIGHT + PARALLAX DO RADAR */
 (function () {
