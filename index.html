@@ -242,7 +242,7 @@ h1{font-size:clamp(38px,7vw,74px)}
 .mega-track span{font:800 clamp(54px,9vw,112px)/1 'JetBrains Mono',monospace;color:transparent;-webkit-text-stroke:1.5px #fff;letter-spacing:-.06em;padding:0 22px}
 .mega-track span:nth-of-type(2n){color:#fff;-webkit-text-stroke:0}
 .mega-track i{font-style:normal;font-size:30px;color:#6a6a6a}
-.card::after{content:"";position:absolute;inset:0;padding:1px;background:conic-gradient(from var(--a),transparent 0 72%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;pointer-events:none;z-index:7;animation:spinA 3s linear infinite;transition:opacity .3s ease}
+.card::after{content:"";position:absolute;inset:0;padding:1px;background:conic-gradient(from var(--a),transparent 0 72%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;pointer-events:none;z-index:7;animation:spinA 3s linear infinite;transition:opacity .3s ease}
 .card:hover::after{opacity:1}
 .cover-num{position:absolute;right:12px;bottom:-4px;z-index:3;font:800 68px/1 'JetBrains Mono',monospace;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5);letter-spacing:-.07em;pointer-events:none;transition:-webkit-text-stroke-color .3s ease,transform .5s var(--ease-expo)}
 .card:hover .cover-num{-webkit-text-stroke-color:#fff;transform:translateY(-6px)}
@@ -268,6 +268,28 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
 .brand{gap:11px}
 .brand-mark{width:36px;height:36px;border-radius:8px;border:1px solid #2e2e2e;display:block}
 .boot-mark{width:26px;height:26px;border-radius:6px;border:1px solid #3a3a3a}
+/* POLISH 3 */
+header .nav{transition:min-height .35s var(--ease-expo),padding .35s var(--ease-expo)}
+header.scrolled .nav{min-height:58px;padding-top:8px;padding-bottom:8px}
+.sub{text-wrap:balance}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:56px 0 0}
+.feat{position:relative;display:block;padding:28px 24px 28px;border:1px solid #262626;background:rgba(10,10,10,.85);overflow:hidden;color:inherit;text-decoration:none;transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .35s var(--ease-expo)}
+.feat-num{position:absolute;right:14px;top:-8px;font:800 88px/1 'JetBrains Mono',monospace;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px #444;transition:-webkit-text-stroke-color .35s ease}
+.feat h3{margin:58px 0 10px;font:700 15px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#fff;transition:color .35s ease}
+.feat p{margin:0;font-size:13.5px;line-height:1.65;color:#999;transition:color .35s ease}
+.feat kbd{font:600 11px 'JetBrains Mono',monospace;border:1px solid #555;padding:1px 6px;color:#fff;transition:color .35s ease,border-color .35s ease}
+.feat::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:#000;transition:width .5s var(--ease-expo)}
+.feat:hover{background:#fff;border-color:#fff;transform:translateY(-4px)}
+.feat:hover h3{color:#000}
+.feat:hover p{color:#2a2a2a}
+.feat:hover kbd{color:#000;border-color:#000}
+.feat:hover .feat-num{-webkit-text-stroke-color:#000}
+.feat:hover::after{width:100%}
+.to-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;z-index:90;background:#0a0a0a;color:#fff;border:1px solid #444;font:700 18px 'JetBrains Mono',monospace;cursor:pointer;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s ease,transform .35s var(--ease-expo),background-color .25s ease,color .25s ease}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:#fff;color:#000}
+@media (max-width:820px){.features{grid-template-columns:1fr}}
+
 /* KEYFRAMES */
 @keyframes blink{50%{opacity:0}}
 @keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -388,11 +410,17 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
 
   <div class="mega" aria-hidden="true">
     <div class="mega-track">
-      <span>VOID HUB</span><i>✦</i><span>NEW DROPS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i><span>VOID HUB</span><i>✦</i><span>NEW DROPS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i>
-      <span>VOID HUB</span><i>✦</i><span>NEW DROPS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i><span>VOID HUB</span><i>✦</i><span>NEW DROPS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i>
+      <span>VOID HUB</span><i>✦</i><span>NEW CRACKS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i><span>VOID HUB</span><i>✦</i><span>NEW CRACKS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i>
+      <span>VOID HUB</span><i>✦</i><span>NEW CRACKS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i><span>VOID HUB</span><i>✦</i><span>NEW CRACKS</span><i>✦</i><span>FREE ACCESS</span><i>✦</i>
     </div>
     <div class="mega-row"><div class="mega-track rev"><span>// ACESSO LIVRE</span><span>// CONEXÃO SEGURA</span><span>// STATUS ONLINE</span><span>// MODO P&amp;B</span><span>// VOID HUB</span><span>// ACESSO LIVRE</span><span>// CONEXÃO SEGURA</span><span>// STATUS ONLINE</span><span>// MODO P&amp;B</span><span>// VOID HUB</span></div></div>
   </div>
+
+  <section class="features" aria-label="Recursos">
+    <article class="feat"><span class="feat-num">01</span><h3>BUSCA RÁPIDA</h3><p>Aperte <kbd>/</kbd> em qualquer lugar da página e comece a digitar para achar um mod na hora.</p></article>
+    <article class="feat"><span class="feat-num">02</span><h3>FILTROS</h3><p>Separe por jogo e categoria e encontre hacks específicos.</p></article>
+    <a class="feat" href="https://discord.gg/P6ZUGetVE" target="_blank" rel="noopener noreferrer"><span class="feat-num">03</span><h3>COMUNIDADE ↗</h3><p>Entre no nosso Discord, tire dúvidas e acompanhe as novidades do Void Hub.</p></a>
+  </section>
 
   <div class="section-head">
     <span class="sh-num">01</span>
@@ -436,6 +464,8 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
     <a href="https://guns.lol/thsupremo.exe" target="_blank" rel="noopener noreferrer">guns.lol</a>
   </div>
 </footer>
+
+<button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo">↑</button>
 
 <dialog id="detail">
   <div class="modal-topbar">
@@ -496,7 +526,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
 
    ========================================================= */
 const mods = [
-     {"title": "Krypton Client Crackeado","game": "Minecraft","category": "Tools","description": "Este e o Krypton Client crackeado, com todos os recursos da versão paga desbloqueados.","downloads": "0 downloads","link": "https://gofile.io/d/IJxpNUNj","image": "images/krypton.png"},
+     {"title": "Krypton Client Crackeado","game": "Minecraft","category": "Tools","description": "Este e o Krypton Client crackeado, com todos os recursos da versão paga desbloqueados.","link": "https://gofile.io/d/IJxpNUNj","image": "images/krypton.png"},
 ];
 
 const $ = id => document.getElementById(id);
@@ -1164,12 +1194,21 @@ function initReveal() {
       if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.stats, .terminal, .mega, .section-head, .filters, .foot-mark').forEach((el, i) => {
+  document.querySelectorAll('.stats, .terminal, .mega, .features, .section-head, .filters, .foot-mark').forEach((el, i) => {
     el.style.transitionDelay = `${Math.min(i * 80, 400)}ms`;
     el.classList.add('rv');
     io.observe(el);
   });
 }
+
+/* BOTÃO VOLTAR AO TOPO */
+(function () {
+  const btn = $('toTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', (window.scrollY || document.documentElement.scrollTop) > 600);
+  }, { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' }));
+})();
 
 /* INIT */
 window.addEventListener('resize', updateNavPill);
